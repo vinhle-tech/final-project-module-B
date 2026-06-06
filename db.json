@@ -1,0 +1,139 @@
+{
+  "users": [
+    {
+      "email": "ledangvinh@gmail.com",
+      "password": "$2a$10$iRDKPrtQIIkyaL3pgb/hKePUMhlHxI0bvLjW6KaGsXXXV1tQkTfFq",
+      "fullname": "le dang vinh",
+      "id": 1
+    },
+    {
+      "email": "ledangvinh2@gmail.com",
+      "password": "$2a$10$TnYMX0vH.nz4AeE0TeL4nugVGgOuXYUEjgkVcyT.KumA8zx5kkc8q",
+      "fullname": "Lê Đăng Vinh",
+      "id": 2
+    },
+    {
+      "email": "ledangvinh3@gmail.com",
+      "password": "$2a$10$s2BvogwSkzpwmfWIDlUklOs2GvK8QIN10WfwbaqBy51/pxEKBVc8a",
+      "fullname": "Lê Đăng Vinh 2",
+      "id": 3
+    },
+    {
+      "email": "ledangvinh5@gmail.com",
+      "password": "$2a$10$9/iQmNItGYSle83o0K1.6eQwsJi1HYjUTLbzh36GEoBCMQvSE6Dne",
+      "fullName": "Lê Đăng Vinh 5",
+      "id": 5
+    }
+  ],
+  "categories": [
+    {
+      "projectName": "project 1",
+      "projectDesc": "mo ta\n",
+      "userId": 1,
+      "id": 2
+    },
+    {
+      "projectName": "project 2",
+      "projectDesc": "mo ta",
+      "userId": 1,
+      "id": 3
+    },
+    {
+      "projectName": "projcet 3",
+      "projectDesc": "mo ta",
+      "userId": 1,
+      "id": 4
+    },
+    {
+      "projectName": "project 1",
+      "projectDesc": "mo ta",
+      "userId": 3,
+      "id": 5
+    },
+    {
+      "projectName": "projcet 3",
+      "projectDesc": "mo ta",
+      "userId": 3,
+      "id": 6
+    }
+  ],
+  "tasks": [
+    {
+      "taskName": "task 1.3",
+      "taskDesc": "mo ta 4",
+      "taskPriority": "medium",
+      "dueDate": "2026-06-08",
+      "dueTime": "22:10",
+      "status": "todo",
+      "userId": 1,
+      "categoryId": 2,
+      "id": 2
+    },
+    {
+      "taskName": "task 1.2",
+      "taskDesc": "mo ta",
+      "taskPriority": "high",
+      "dueDate": "2026-06-12",
+      "dueTime": "00:44",
+      "status": "progress",
+      "userId": 1,
+      "categoryId": 2,
+      "id": 3
+    },
+    {
+      "taskName": "task 1.1",
+      "taskDesc": "mo ta",
+      "taskPriority": "high",
+      "dueDate": "2026-07-03",
+      "dueTime": "10:45",
+      "status": "progress",
+      "userId": 1,
+      "categoryId": 2,
+      "id": 4
+    },
+    {
+      "taskName": "task 1.4",
+      "taskDesc": "mo ta",
+      "taskPriority": "low",
+      "dueDate": "2026-06-12",
+      "dueTime": "14:41",
+      "status": "done",
+      "userId": 1,
+      "categoryId": 2,
+      "id": 5
+    },
+    {
+      "taskName": "task 2",
+      "taskDesc": "mo ta",
+      "taskPriority": "low",
+      "dueDate": "2026-06-07",
+      "dueTime": "16:53",
+      "status": "progress",
+      "userId": 3,
+      "categoryId": 5,
+      "id": 7
+    },
+    {
+      "taskName": "task 1.3",
+      "taskDesc": "mo ta",
+      "taskPriority": "medium",
+      "dueDate": "2026-06-13",
+      "dueTime": "19:12",
+      "status": "todo",
+      "userId": 3,
+      "categoryId": 6,
+      "id": 8
+    },
+    {
+      "taskName": "task 2.1",
+      "taskDesc": "mo ta",
+      "taskPriority": "medium",
+      "dueDate": "2026-06-07",
+      "dueTime": "17:42",
+      "status": "todo",
+      "userId": 1,
+      "categoryId": 3,
+      "id": 9
+    }
+  ]
+}

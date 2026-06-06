@@ -1,0 +1,711 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              outline: "#7a776e",
+              background: "#f9f9f9",
+              "inverse-surface": "#2f3131",
+              "surface-tint": "#615e57",
+              "primary-fixed-dim": "#cbc6bd",
+              "surface-variant": "#e2e2e2",
+              "surface-dim": "#dadada",
+              "on-tertiary-container": "#50a0ff",
+              "on-error": "#ffffff",
+              "primary-fixed": "#e7e2d9",
+              "secondary-fixed": "#e3e2df",
+              "tertiary-fixed": "#d4e3ff",
+              "on-primary-fixed-variant": "#494740",
+              "outline-variant": "#cbc6bc",
+              "on-background": "#1a1c1c",
+              "tertiary-fixed-dim": "#a4c9ff",
+              secondary: "#5e5f5c",
+              "on-primary-fixed": "#1d1c16",
+              "surface-container": "#eeeeee",
+              "on-primary": "#ffffff",
+              "secondary-container": "#e0e0dd",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#e8e8e8",
+              "surface-bright": "#f9f9f9",
+              "inverse-on-surface": "#f1f1f1",
+              tertiary: "#002141",
+              error: "#ba1a1a",
+              "inverse-primary": "#cbc6bd",
+              "on-surface-variant": "#49473f",
+              "on-tertiary": "#ffffff",
+              "on-secondary-fixed-variant": "#464745",
+              "on-secondary-container": "#626361",
+              primary: "#21201a",
+              "on-tertiary-fixed": "#001c39",
+              surface: "#f9f9f9",
+              "error-container": "#ffdad6",
+              "secondary-fixed-dim": "#c7c6c4",
+              "surface-container-highest": "#e2e2e2",
+              "primary-container": "#37352f",
+              "on-secondary": "#ffffff",
+              "on-error-container": "#93000a",
+              "tertiary-container": "#003666",
+              "on-secondary-fixed": "#1b1c1a",
+              "on-primary-container": "#a19d95",
+              "on-surface": "#1a1c1c",
+              "on-tertiary-fixed-variant": "#004884",
+              "surface-container-low": "#f4f3f3",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              md: "1rem",
+              lg: "1.5rem",
+              "container-max": "900px",
+              xs: "0.25rem",
+              "sidebar-width": "240px",
+              sm: "0.5rem",
+              base: "4px",
+              xl: "2.5rem",
+            },
+            fontFamily: {
+              "h1-mobile": ["Inter"],
+              h2: ["Inter"],
+              h1: ["Inter"],
+              caption: ["Inter"],
+              h3: ["Inter"],
+              "body-lg": ["Inter"],
+              "body-md": ["Inter"],
+              "label-sm": ["Inter"],
+              "label-md": ["Inter"],
+            },
+            fontSize: {
+              "h1-mobile": ["32px", { lineHeight: "1.2", fontWeight: "700" }],
+              h2: ["30px", { lineHeight: "1.3", fontWeight: "600" }],
+              h1: [
+                "40px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              caption: ["12px", { lineHeight: "1.4", fontWeight: "400" }],
+              h3: ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+              "body-lg": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+              "label-sm": [
+                "12px",
+                { lineHeight: "1", letterSpacing: "0.01em", fontWeight: "500" },
+              ],
+              "label-md": ["14px", { lineHeight: "1", fontWeight: "500" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #ffffff;
+        color: #1a1c1c;
+        font-family: "Inter", sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .sidebar-item-active {
+        position: relative;
+      }
+      .sidebar-item-active::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 4px;
+        bottom: 4px;
+        width: 2px;
+        background-color: #21201a;
+      }
+      .bento-card {
+        border: 1px solid #ededed;
+        transition: all 0.2s ease;
+      }
+      .bento-card:hover {
+        background-color: rgba(55, 53, 47, 0.02);
+      }
+      .progress-ring-circle {
+        transition: stroke-dashoffset 0.35s;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen overflow-x-hidden">
+    <!-- Update project form-->
+    <div
+      class="hidden fixed inset-0 bg-black/40 backdrop-blur-[2px] z-40 flex items-center justify-center animate-in fade-in duration-300"
+      id="modal-backdrop-update"
+    >
+      <!-- Modal Content -->
+      <div
+        class="bg-white w-full max-w-[500px] border border-outline-variant shadow-[0px_4px_24px_rgba(0,0,0,0.08)] animate-in zoom-in-95 duration-200"
+      >
+        <div
+          class="p-lg border-b border-outline-variant flex justify-between items-center"
+        >
+          <h2 class="font-h3 text-[20px] text-primary">Update Project</h2>
+          <button
+            id="close-project-board-update"
+            class="text-on-surface-variant hover:bg-surface-container-high p-1"
+          >
+            <span class="material-symbols-outlined" data-icon="close"
+              >close</span
+            >
+          </button>
+        </div>
+        <form class="p-lg space-y-lg" id="project-form-update">
+          <!-- Project Name -->
+          <div class="space-y-xs">
+            <label class="font-label-md text-on-surface" for="project-name"
+              >Project Name <span class="text-error">*</span></label
+            >
+            <input
+              class="w-full bg-surface-container border-none focus:ring-1 focus:ring-primary px-md py-sm font-body-md transition-all outline-none"
+              id="project-name-update"
+              oninput="checkDuplicate(this.value)"
+              placeholder="e.g., Marketing Campaign"
+              required=""
+              type="text"
+              name="name"
+            />
+          </div>
+          <!-- Description -->
+          <div class="space-y-xs">
+            <label class="font-label-md text-on-surface" for="project-desc"
+              >Project Description</label
+            >
+            <textarea
+              class="w-full bg-surface-container border-none focus:ring-1 focus:ring-primary px-md py-sm font-body-md transition-all outline-none resize-none"
+              id="project-desc-update"
+              placeholder="Describe the goals of this project..."
+              rows="3"
+              name="description"
+            ></textarea>
+          </div>
+
+          <!-- Footer Buttons -->
+          <div class="flex items-center justify-end gap-md pt-lg">
+            <button
+              id="cancel-project-board-update"
+              class="px-lg py-sm text-on-surface-variant font-label-md hover:bg-surface-container transition-colors"
+              type="button"
+            >
+              Cancel
+            </button>
+            <button
+              class="bg-primary text-on-primary px-xl py-sm font-label-md hover:bg-opacity-90 transition-all shadow-sm"
+              type="submit"
+              id="btn-update-project"
+            >
+              Update Project
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Overlay / Backdrop -->
+    <div
+      class="hidden fixed inset-0 bg-black/40 backdrop-blur-[2px] z-40 flex items-center justify-center animate-in fade-in duration-300"
+      id="modal-backdrop"
+    >
+      <!-- Modal Content -->
+      <div
+        class="bg-white w-full max-w-[500px] border border-outline-variant shadow-[0px_4px_24px_rgba(0,0,0,0.08)] animate-in zoom-in-95 duration-200"
+      >
+        <div
+          class="p-lg border-b border-outline-variant flex justify-between items-center"
+        >
+          <h2 class="font-h3 text-[20px] text-primary">Create New Project</h2>
+          <button
+            id="close-project-board"
+            class="text-on-surface-variant hover:bg-surface-container-high p-1"
+          >
+            <span class="material-symbols-outlined" data-icon="close"
+              >close</span
+            >
+          </button>
+        </div>
+        <form class="p-lg space-y-lg" id="project-form">
+          <!-- Project Name -->
+          <div class="space-y-xs">
+            <label class="font-label-md text-on-surface" for="project-name"
+              >Project Name <span class="text-error">*</span></label
+            >
+            <input
+              class="w-full bg-surface-container border-none focus:ring-1 focus:ring-primary px-md py-sm font-body-md transition-all outline-none"
+              id="project-name"
+              oninput="checkDuplicate(this.value)"
+              placeholder="e.g., Marketing Campaign"
+              required=""
+              type="text"
+              name="name"
+            />
+          </div>
+          <!-- Description -->
+          <div class="space-y-xs">
+            <label class="font-label-md text-on-surface" for="project-desc"
+              >Project Description</label
+            >
+            <textarea
+              class="w-full bg-surface-container border-none focus:ring-1 focus:ring-primary px-md py-sm font-body-md transition-all outline-none resize-none"
+              id="project-desc"
+              placeholder="Describe the goals of this project..."
+              rows="3"
+              name="description"
+            ></textarea>
+          </div>
+
+          <!-- Footer Buttons -->
+          <div class="flex items-center justify-end gap-md pt-lg">
+            <button
+              id="cancel-project-board"
+              class="px-lg py-sm text-on-surface-variant font-label-md hover:bg-surface-container transition-colors"
+              type="button"
+            >
+              Cancel
+            </button>
+            <button
+              class="bg-primary text-on-primary px-xl py-sm font-label-md hover:bg-opacity-90 transition-all shadow-sm"
+              type="submit"
+              id="btn-create-project"
+            >
+              Create Project
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Side Navigation Bar -->
+    <aside
+      class="fixed left-0 top-0 h-screen w-sidebar-width bg-surface-container-low border-r border-outline-variant flex flex-col py-md px-sm z-50"
+    >
+      <div class="mb-lg px-sm">
+        <h1 class="font-h3 text-h3 font-bold text-primary mb-xs">Workspace</h1>
+        <p
+          class="font-label-md text-label-md text-on-surface-variant opacity-70"
+        >
+          Personal
+        </p>
+      </div>
+      <nav
+        class="flex-grow flex flex-col gap-xs overflow-y-auto hide-scrollbar"
+      >
+        <!-- Home -->
+        <a
+          class="flex items-center gap-sm px-sm py-[6px] rounded-lg text-on-surface-variant hover:bg-on-surface/[0.08] transition-colors duration-150 ease-in-out"
+          href="./home.html"
+        >
+          <span class="material-symbols-outlined" data-icon="home">home</span>
+          <span class="font-body-md text-body-md">Home</span>
+        </a>
+
+        <!-- Profile -->
+        <a
+          class="flex items-center gap-sm px-sm py-[6px] rounded-lg text-on-surface-variant hover:bg-on-surface/[0.08] transition-colors duration-150 ease-in-out"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="person"
+            >person</span
+          >
+          <span class="font-body-md text-body-md">Profile</span>
+        </a>
+        <!-- Settings -->
+        <a
+          class="flex items-center gap-sm px-sm py-[6px] rounded-lg text-on-surface-variant hover:bg-on-surface/[0.08] transition-colors duration-150 ease-in-out"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="settings"
+            >settings</span
+          >
+          <span class="font-body-md text-body-md">Settings</span>
+        </a>
+        <div class="mt-lg mb-xs px-sm">
+          <span
+            class="text-[11px] font-bold text-on-surface-variant/50 tracking-wider uppercase"
+            >Projects</span
+          >
+        </div>
+        <div id="project-title"></div>
+        <button
+          id="btn-new-project"
+          class="mt-md mx-sm flex items-center gap-sm py-xs text-on-surface-variant hover:text-primary transition-all"
+        >
+          <span class="font-body-md">+ New Project</span>
+        </button>
+      </nav>
+      <div
+        class="mt-auto flex flex-col gap-xs border-t border-outline-variant/30 pt-md"
+      >
+        <a
+          class="flex items-center gap-sm px-sm py-[6px] rounded-lg text-on-surface-variant hover:bg-on-surface/[0.08]"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="help">help</span>
+          <span class="font-body-md">Help</span>
+        </a>
+        <a
+          class="flex items-center gap-sm px-sm py-[6px] rounded-lg text-on-surface-variant hover:bg-on-surface/[0.08]"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="delete"
+            >delete</span
+          >
+          <span class="font-body-md">Trash</span>
+        </a>
+      </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="ml-sidebar-width min-h-screen">
+      <!-- Top App Bar -->
+      <header
+        class="flex justify-between items-center w-full h-12 px-lg bg-surface transition-all duration-200"
+      >
+        <div class="flex items-center gap-sm">
+          <nav
+            class="font-label-md text-label-md text-on-surface-variant flex gap-xs"
+          >
+            <span class="opacity-50">Workspace</span>
+            <span class="opacity-50">/</span>
+            <span class="font-bold text-primary">Home</span>
+          </nav>
+        </div>
+        <div class="flex items-center gap-md">
+          <div class="relative">
+            <span
+              class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant scale-75"
+              >search</span
+            >
+            <input
+              class="bg-surface-container h-8 pl-8 pr-sm rounded-lg border-none text-label-md focus:ring-1 focus:ring-primary w-48 transition-all duration-200"
+              placeholder="Search"
+              type="text"
+            />
+          </div>
+          <div class="flex gap-sm text-on-surface-variant">
+            <button
+              class="material-symbols-outlined hover:bg-surface-container-high p-1 rounded transition-colors"
+            >
+              history
+            </button>
+            <button
+              class="material-symbols-outlined hover:bg-surface-container-high p-1 rounded transition-colors"
+            >
+              star
+            </button>
+            <button
+              class="material-symbols-outlined hover:bg-surface-container-high p-1 rounded transition-colors"
+            >
+              more_horiz
+            </button>
+            <button
+              id="logout-btn"
+              class="flex items-center gap-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-all duration-200 shadow-sm"
+            >
+              <span class="material-symbols-outlined"> logout </span>
+              Logout
+            </button>
+          </div>
+        </div>
+      </header>
+      <!-- Canvas Area -->
+      <div class="max-w-container-max mx-auto py-xl px-xl">
+        <!-- Header Title -->
+        <div class="mb-xl">
+          <h1 class="font-h1 text-h1 text-primary flex items-center gap-md">
+            <span class="text-h1">🏠</span>
+            <span>Home</span>
+          </h1>
+        </div>
+        <!-- Bento Grid Layout -->
+        <div class="grid grid-cols-12 gap-lg">
+          <!-- Stat Cards (Overview) -->
+          <div class="col-span-12 grid grid-cols-4 gap-sm">
+            <div
+              class="bento-card bg-surface-container-lowest p-lg rounded-xl flex flex-col justify-between"
+            >
+              <span
+                class="font-label-md text-label-md text-on-surface-variant opacity-60"
+                >Total Tasks</span
+              >
+              <div class="flex items-baseline gap-xs">
+                <span class="font-h2 text-h2 text-primary">0</span>
+                <span class="text-primary/40 text-[12px]"
+                  >+3 since yesterday</span
+                >
+              </div>
+            </div>
+            <div
+              class="bento-card bg-surface-container-lowest p-lg rounded-xl flex flex-col justify-between"
+            >
+              <span
+                class="font-label-md text-label-md text-on-surface-variant opacity-60"
+                >Completed</span
+              >
+              <span class="font-h2 text-h2 text-primary">0</span>
+            </div>
+            <div
+              class="bento-card bg-surface-container-lowest p-lg rounded-xl flex flex-col justify-between"
+            >
+              <span
+                class="font-label-md text-label-md text-on-surface-variant opacity-60"
+                >Pending</span
+              >
+              <span class="font-h2 text-h2 text-primary">0</span>
+            </div>
+            <div
+              class="bento-card bg-surface-container-lowest p-lg rounded-xl flex flex-col justify-between"
+            >
+              <span
+                class="font-label-md text-label-md text-on-surface-variant opacity-60"
+                >Total Projects</span
+              >
+              <span class="font-h2 text-h2 text-primary">0</span>
+            </div>
+          </div>
+          <!-- Today's Tasks -->
+          <div
+            class="col-span-12 md:col-span-7 bento-card bg-surface-container-lowest p-lg rounded-xl"
+          >
+            <div class="flex justify-between items-center mb-lg">
+              <h3 class="font-h3 text-h3 text-primary">Today's Tasks</h3>
+              <button
+                class="text-label-sm font-bold text-outline uppercase tracking-widest hover:text-primary transition-colors"
+              >
+                View All
+              </button>
+            </div>
+
+            <button
+              class="mt-lg w-full py-sm border border-dashed border-outline-variant rounded-lg text-on-surface-variant font-label-md hover:bg-surface-container transition-colors"
+            >
+              + Add task
+            </button>
+          </div>
+          <!-- Right Column Stack -->
+          <div class="col-span-12 md:col-span-5 space-y-lg">
+            <!-- Progress Card -->
+            <div
+              class="bento-card bg-surface-container-lowest p-lg rounded-xl text-center flex flex-col items-center"
+            >
+              <h3 class="font-h3 text-h3 text-primary mb-lg">Task Progress</h3>
+              <div class="relative w-32 h-32 mb-md">
+                <svg class="w-full h-full">
+                  <circle
+                    class="text-surface-container-highest"
+                    cx="64"
+                    cy="64"
+                    fill="transparent"
+                    r="56"
+                    stroke="currentColor"
+                    stroke-width="8"
+                  ></circle>
+                  <circle
+                    class="progress-ring-circle text-tertiary-container"
+                    cx="64"
+                    cy="64"
+                    fill="transparent"
+                    r="56"
+                    stroke="currentColor"
+                    stroke-dasharray="351.85"
+                    stroke-dashoffset="116.11"
+                    stroke-linecap="round"
+                    stroke-width="8"
+                  ></circle>
+                </svg>
+                <div
+                  class="absolute inset-0 flex flex-col items-center justify-center"
+                >
+                  <span class="font-h3 text-h3 text-primary">67%</span>
+                  <span class="text-[10px] uppercase font-bold text-outline"
+                    >Done</span
+                  >
+                </div>
+              </div>
+              <p class="font-caption text-caption text-on-surface-variant">
+                You're doing great! 14 tasks left to reach 100%.
+              </p>
+            </div>
+            <!-- Recent Projects -->
+            <div class="bento-card bg-surface-container-lowest p-lg rounded-xl">
+              <h3 class="font-h3 text-h3 text-primary mb-lg">
+                Recent Projects
+              </h3>
+              <div class="space-y-sm">
+                <div
+                  class="flex items-center gap-md p-sm rounded-lg hover:bg-surface-container transition-all cursor-pointer group"
+                >
+                  <div
+                    class="w-10 h-10 rounded bg-primary-container/10 flex items-center justify-center"
+                  >
+                    <span
+                      class="material-symbols-outlined text-primary-container"
+                      >folder</span
+                    >
+                  </div>
+                  <div class="flex-grow">
+                    <p
+                      class="font-label-md text-label-md font-bold text-primary"
+                    >
+                      Study Project
+                    </p>
+                    <p class="text-[12px] text-on-surface-variant">
+                      Last edited 2h ago
+                    </p>
+                  </div>
+                  <span
+                    class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity"
+                    >chevron_right</span
+                  >
+                </div>
+                <div
+                  class="flex items-center gap-md p-sm rounded-lg hover:bg-surface-container transition-all cursor-pointer group"
+                >
+                  <div
+                    class="w-10 h-10 rounded bg-tertiary-container/10 flex items-center justify-center"
+                  >
+                    <span
+                      class="material-symbols-outlined text-on-tertiary-fixed-variant"
+                      >code</span
+                    >
+                  </div>
+                  <div class="flex-grow">
+                    <p
+                      class="font-label-md text-label-md font-bold text-primary"
+                    >
+                      Web Development
+                    </p>
+                    <p class="text-[12px] text-on-surface-variant">
+                      Last edited 5h ago
+                    </p>
+                  </div>
+                  <span
+                    class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity"
+                    >chevron_right</span
+                  >
+                </div>
+              </div>
+            </div>
+            <!-- Visual Accent Card -->
+            <div class="relative overflow-hidden bento-card h-32 rounded-xl">
+              <img
+                alt="Workspace inspiration"
+                class="w-full h-full object-cover grayscale-[20%] opacity-80 group-hover:scale-105 transition-transform duration-700"
+                data-alt="A clean, minimalist overhead shot of a modern workspace featuring a wooden desk, a white keyboard, and a single green succulent plant. The lighting is soft and natural, emphasizing a calm and focused atmosphere with plenty of negative space. The color palette is dominated by warm wood tones and pristine whites, echoing a productive light-mode aesthetic."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTnpDtNOB_cBPvJFV_66lY-wJg7vkG2t5JDbNV25Hbo7JSqwE3ME4w-NrNamI7yVKf32xZnsg59-5X9dhsMVrGTyGTxmJbqdlJszBgzWyIz25X8O5UVfsOU_syWvQn0lJ8qtAUJTxAtj-hW-6i4--Fw1sgW61N6uCxjDKgTyggEQoM-J6QqvQaUl0yLuhEifkpFLyTcBwYryR8Fe7Lb_FJwDxguj7UFW-4GfqRG3DDVXJHAtKSMRz8otDOwGpcKFW1m4vjC4vq11E"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex items-end p-md"
+              >
+                <p class="text-white font-label-md font-medium">
+                  Keep moving forward.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Contextual FAB -->
+    <button
+      class="fixed bottom-lg right-lg w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50"
+    >
+      <span class="material-symbols-outlined text-[28px]">add</span>
+    </button>
+    <script>
+      // Simple micro-interactions for checkboxes
+      document
+        .querySelectorAll('input[type="checkbox"]')
+        .forEach((checkbox) => {
+          checkbox.addEventListener("change", (e) => {
+            const label = e.target.nextElementSibling;
+            if (e.target.checked) {
+              label.classList.add("line-through", "opacity-40");
+              createConfetti(e.target);
+            } else {
+              label.classList.remove("line-through", "opacity-40");
+            }
+          });
+        });
+
+      // Lightweight confetti effect on task completion
+      function createConfetti(element) {
+        const rect = element.getBoundingClientRect();
+        for (let i = 0; i < 8; i++) {
+          const confetti = document.createElement("div");
+          confetti.style.position = "fixed";
+          confetti.style.width = "4px";
+          confetti.style.height = "4px";
+          confetti.style.backgroundColor = ["#21201a", "#a19d95", "#7a776e"][
+            Math.floor(Math.random() * 3)
+          ];
+          confetti.style.left = rect.left + rect.width / 2 + "px";
+          confetti.style.top = rect.top + rect.height / 2 + "px";
+          confetti.style.borderRadius = "50%";
+          confetti.style.zIndex = "1000";
+          confetti.style.pointerEvents = "none";
+          document.body.appendChild(confetti);
+
+          const angle = Math.random() * Math.PI * 2;
+          const velocity = 2 + Math.random() * 4;
+          const dx = Math.cos(angle) * velocity;
+          const dy = Math.sin(angle) * velocity;
+
+          let opacity = 1;
+          let x = rect.left + rect.width / 2;
+          let y = rect.top + rect.height / 2;
+
+          const animate = () => {
+            x += dx;
+            y += dy;
+            opacity -= 0.02;
+            confetti.style.left = x + "px";
+            confetti.style.top = y + "px";
+            confetti.style.opacity = opacity;
+
+            if (opacity > 0) {
+              requestAnimationFrame(animate);
+            } else {
+              confetti.remove();
+            }
+          };
+          requestAnimationFrame(animate);
+        }
+      }
+    </script>
+    <script type="module" src="../js/home.js"></script>
+  </body>
+</html>

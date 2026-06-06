@@ -1,0 +1,830 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              outline: "#7a776e",
+              background: "#f9f9f9",
+              "inverse-surface": "#2f3131",
+              "surface-tint": "#615e57",
+              "primary-fixed-dim": "#cbc6bd",
+              "surface-variant": "#e2e2e2",
+              "surface-dim": "#dadada",
+              "on-tertiary-container": "#50a0ff",
+              "on-error": "#ffffff",
+              "primary-fixed": "#e7e2d9",
+              "secondary-fixed": "#e3e2df",
+              "tertiary-fixed": "#d4e3ff",
+              "on-primary-fixed-variant": "#494740",
+              "outline-variant": "#cbc6bc",
+              "on-background": "#1a1c1c",
+              "tertiary-fixed-dim": "#a4c9ff",
+              secondary: "#5e5f5c",
+              "on-primary-fixed": "#1d1c16",
+              "surface-container": "#eeeeee",
+              "on-primary": "#ffffff",
+              "secondary-container": "#e0e0dd",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#e8e8e8",
+              "surface-bright": "#f9f9f9",
+              "inverse-on-surface": "#f1f1f1",
+              tertiary: "#002141",
+              error: "#ba1a1a",
+              "inverse-primary": "#cbc6bd",
+              "on-surface-variant": "#49473f",
+              "on-tertiary": "#ffffff",
+              "on-secondary-fixed-variant": "#464745",
+              "on-secondary-container": "#626361",
+              primary: "#21201a",
+              "on-tertiary-fixed": "#001c39",
+              surface: "#f9f9f9",
+              "error-container": "#ffdad6",
+              "secondary-fixed-dim": "#c7c6c4",
+              "surface-container-highest": "#e2e2e2",
+              "primary-container": "#37352f",
+              "on-secondary": "#ffffff",
+              "on-error-container": "#93000a",
+              "tertiary-container": "#003666",
+              "on-secondary-fixed": "#1b1c1a",
+              "on-primary-container": "#a19d95",
+              "on-surface": "#1a1c1c",
+              "on-tertiary-fixed-variant": "#004884",
+              "surface-container-low": "#f4f3f3",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              md: "1rem",
+              lg: "1.5rem",
+              "container-max": "900px",
+              xs: "0.25rem",
+              "sidebar-width": "240px",
+              sm: "0.5rem",
+              base: "4px",
+              xl: "2.5rem",
+            },
+            fontFamily: {
+              h1: ["Inter"],
+              h2: ["Inter"],
+              h3: ["Inter"],
+              "body-lg": ["Inter"],
+              "body-md": ["Inter"],
+              "label-sm": ["Inter"],
+              "label-md": ["Inter"],
+            },
+            fontSize: {
+              h1: [
+                "40px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              h2: ["30px", { lineHeight: "1.3", fontWeight: "600" }],
+              h3: ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+              "body-lg": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+              "label-sm": [
+                "12px",
+                { lineHeight: "1", letterSpacing: "0.01em", fontWeight: "500" },
+              ],
+              "label-md": ["14px", { lineHeight: "1", fontWeight: "500" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .project-item.active {
+        background-color: rgba(103, 80, 164, 0.15); /* nền tím nhạt */
+        color: #6750a4;
+      }
+
+      .project-item.active .material-symbols-outlined {
+        color: #6750a4;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 20;
+        font-size: 20px;
+      }
+      body {
+        background-color: #ffffff;
+      }
+      .kanban-column {
+        min-width: 280px;
+        max-width: 300px;
+      }
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body class="font-body-md text-on-surface">
+    <!-- Update project form-->
+    <div
+      class="hidden fixed inset-0 bg-black/40 backdrop-blur-[2px] z-40 flex items-center justify-center animate-in fade-in duration-300"
+      id="modal-backdrop-update"
+    >
+      <!-- Modal Content -->
+      <div
+        class="bg-white w-full max-w-[500px] border border-outline-variant shadow-[0px_4px_24px_rgba(0,0,0,0.08)] animate-in zoom-in-95 duration-200"
+      >
+        <div
+          class="p-lg border-b border-outline-variant flex justify-between items-center"
+        >
+          <h2 class="font-h3 text-[20px] text-primary">Update Project</h2>
+          <button
+            id="close-project-board-update"
+            class="text-on-surface-variant hover:bg-surface-container-high p-1"
+          >
+            <span class="material-symbols-outlined" data-icon="close"
+              >close</span
+            >
+          </button>
+        </div>
+        <form class="p-lg space-y-lg" id="project-form-update">
+          <!-- Project Name -->
+          <div class="space-y-xs">
+            <label class="font-label-md text-on-surface" for="project-name"
+              >Project Name <span class="text-error">*</span></label
+            >
+            <input
+              class="w-full bg-surface-container border-none focus:ring-1 focus:ring-primary px-md py-sm font-body-md transition-all outline-none"
+              id="project-name-update"
+              oninput="checkDuplicate(this.value)"
+              placeholder="e.g., Marketing Campaign"
+              required=""
+              type="text"
+              name="name"
+            />
+          </div>
+          <!-- Description -->
+          <div class="space-y-xs">
+            <label class="font-label-md text-on-surface" for="project-desc"
+              >Project Description</label
+            >
+            <textarea
+              class="w-full bg-surface-container border-none focus:ring-1 focus:ring-primary px-md py-sm font-body-md transition-all outline-none resize-none"
+              id="project-desc-update"
+              placeholder="Describe the goals of this project..."
+              rows="3"
+              name="description"
+            ></textarea>
+          </div>
+
+          <!-- Footer Buttons -->
+          <div class="flex items-center justify-end gap-md pt-lg">
+            <button
+              id="cancel-project-board-update"
+              class="px-lg py-sm text-on-surface-variant font-label-md hover:bg-surface-container transition-colors"
+              type="button"
+            >
+              Cancel
+            </button>
+            <button
+              class="bg-primary text-on-primary px-xl py-sm font-label-md hover:bg-opacity-90 transition-all shadow-sm"
+              type="submit"
+              id="btn-update-project"
+            >
+              Update Project
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Overlay / Backdrop -->
+    <div
+      class="hidden fixed inset-0 bg-black/40 backdrop-blur-[2px] z-40 flex items-center justify-center animate-in fade-in duration-300"
+      id="modal-backdrop"
+    >
+      <!-- Modal Content -->
+      <div
+        class="bg-white w-full max-w-[500px] border border-outline-variant shadow-[0px_4px_24px_rgba(0,0,0,0.08)] animate-in zoom-in-95 duration-200"
+      >
+        <div
+          class="p-lg border-b border-outline-variant flex justify-between items-center"
+        >
+          <h2 class="font-h3 text-[20px] text-primary">Create New Project</h2>
+          <button
+            id="close-project-board"
+            class="text-on-surface-variant hover:bg-surface-container-high p-1"
+          >
+            <span class="material-symbols-outlined" data-icon="close"
+              >close</span
+            >
+          </button>
+        </div>
+        <form class="p-lg space-y-lg" id="project-form">
+          <!-- Project Name -->
+          <div class="space-y-xs">
+            <label class="font-label-md text-on-surface" for="project-name"
+              >Project Name <span class="text-error">*</span></label
+            >
+            <input
+              class="w-full bg-surface-container border-none focus:ring-1 focus:ring-primary px-md py-sm font-body-md transition-all outline-none"
+              id="project-name"
+              oninput="checkDuplicate(this.value)"
+              placeholder="e.g., Marketing Campaign"
+              required=""
+              type="text"
+              name="name"
+            />
+          </div>
+          <!-- Description -->
+          <div class="space-y-xs">
+            <label class="font-label-md text-on-surface" for="project-desc"
+              >Project Description</label
+            >
+            <textarea
+              class="w-full bg-surface-container border-none focus:ring-1 focus:ring-primary px-md py-sm font-body-md transition-all outline-none resize-none"
+              id="project-desc"
+              placeholder="Describe the goals of this project..."
+              rows="3"
+              name="description"
+            ></textarea>
+          </div>
+
+          <!-- Footer Buttons -->
+          <div class="flex items-center justify-end gap-md pt-lg">
+            <button
+              id="cancel-project-board"
+              class="px-lg py-sm text-on-surface-variant font-label-md hover:bg-surface-container transition-colors"
+              type="button"
+            >
+              Cancel
+            </button>
+            <button
+              class="bg-primary text-on-primary px-xl py-sm font-label-md hover:bg-opacity-90 transition-all shadow-sm"
+              type="submit"
+              id="btn-create-project"
+            >
+              Create Project
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="update-task-board"
+      class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[600px] bg-white rounded-xl modal-shadow z-30 border border-[#EDEDED] overflow-hidden"
+    >
+      <div class="p-xl">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between mb-xl">
+          <h2 class="font-h2 text-h2 text-primary">Update Task</h2>
+          <button
+            id="close-update-board"
+            class="material-symbols-outlined p-1 rounded hover:bg-surface-container-high transition-all"
+          >
+            close
+          </button>
+        </div>
+        <!-- Form Body -->
+        <form class="space-y-lg" id="form-update-task">
+          <!-- Task Name -->
+          <div class="space-y-xs">
+            <label
+              class="font-label-sm text-label-sm text-on-surface-variant block"
+              >TASK NAME</label
+            >
+            <input
+              id="task-name-update"
+              class="w-full text-body-lg font-body-lg border-b border-error focus:border-primary border-t-0 border-x-0 bg-transparent py-2 px-0 focus:ring-0 transition-colors"
+              placeholder="What needs to be done?"
+              type="text"
+              value=""
+              name="name"
+            />
+            <p
+              class="text-error text-caption font-caption mt-1 flex items-center gap-xs"
+            >
+              <span class="material-symbols-outlined !text-[14px]">error</span>
+              Task name is required to create a card.
+            </p>
+          </div>
+          <!-- Description -->
+          <div class="space-y-xs">
+            <label
+              class="font-label-sm text-label-sm text-on-surface-variant block"
+              >DESCRIPTION</label
+            >
+            <textarea
+              id="task-desc-update"
+              class="w-full font-body-md text-body-md border-none bg-surface-container-low/30 rounded-lg p-md focus:ring-1 focus:ring-primary/20 resize-none"
+              placeholder="Add details or context..."
+              rows="3"
+              name="description"
+            ></textarea>
+          </div>
+          <!-- Three-column row: Category, Priority, Status -->
+          <div class="space-y-xs">
+            <label
+              class="font-label-sm text-label-sm text-on-surface-variant block"
+              >PRIORITY</label
+            >
+            <select
+              id="priority-update"
+              class="w-full font-body-md text-body-md bg-transparent border-none rounded-lg focus:ring-0 p-0 hover:bg-surface-container-low transition-colors cursor-pointer text-error font-medium"
+            >
+              <option value="high" class="text-error">High</option>
+              <option value="medium" class="text-secondary">Medium</option>
+              <option value="low" class="text-secondary">Low</option>
+            </select>
+          </div>
+          <!-- Due Date -->
+          <div class="space-y-xs">
+            <label
+              class="font-label-sm text-label-sm text-on-surface-variant block"
+              >DUE DATE</label
+            >
+            <div class="relative w-max group">
+              <input
+                id="due-date-update"
+                class="font-body-md text-body-md bg-transparent border border-outline-variant/30 rounded-lg py-1 px-3 focus:ring-0 focus:border-primary"
+                type="datetime-local"
+              />
+            </div>
+          </div>
+          <!-- Modal Footer Buttons -->
+          <div
+            class="mt-xl pt-lg border-t border-outline-variant/20 flex justify-end gap-md"
+          >
+            <button
+              id="cancel-update"
+              type="button"
+              class="px-lg py-sm font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              id="btn-update-task"
+              class="px-lg py-sm font-label-md text-label-md bg-primary text-on-primary rounded-lg hover:bg-primary-container transition-colors shadow-sm"
+            >
+              Update
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="add-task-board"
+      class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[600px] bg-white rounded-xl modal-shadow z-30 border border-[#EDEDED] overflow-hidden"
+    >
+      <div class="p-xl">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between mb-xl">
+          <h2 class="font-h2 text-h2 text-primary">New Task</h2>
+          <button
+            id="close"
+            class="material-symbols-outlined p-1 rounded hover:bg-surface-container-high transition-all"
+          >
+            close
+          </button>
+        </div>
+        <!-- Form Body -->
+        <form class="space-y-lg" id="form-new-task">
+          <!-- Task Name -->
+          <div class="space-y-xs">
+            <label
+              class="font-label-sm text-label-sm text-on-surface-variant block"
+              >TASK NAME</label
+            >
+            <input
+              id="task-name"
+              class="w-full text-body-lg font-body-lg border-b border-error focus:border-primary border-t-0 border-x-0 bg-transparent py-2 px-0 focus:ring-0 transition-colors"
+              placeholder="What needs to be done?"
+              type="text"
+              value=""
+              name="name"
+            />
+            <p
+              class="text-error text-caption font-caption mt-1 flex items-center gap-xs"
+            >
+              <span class="material-symbols-outlined !text-[14px]">error</span>
+              Task name is required to create a card.
+            </p>
+          </div>
+          <!-- Description -->
+          <div class="space-y-xs">
+            <label
+              class="font-label-sm text-label-sm text-on-surface-variant block"
+              >DESCRIPTION</label
+            >
+            <textarea
+              id="task-desc"
+              class="w-full font-body-md text-body-md border-none bg-surface-container-low/30 rounded-lg p-md focus:ring-1 focus:ring-primary/20 resize-none"
+              placeholder="Add details or context..."
+              rows="3"
+              name="description"
+            ></textarea>
+          </div>
+          <!-- Three-column row: Category, Priority, Status -->
+          <div class="space-y-xs">
+            <label
+              class="font-label-sm text-label-sm text-on-surface-variant block"
+              >PRIORITY</label
+            >
+            <select
+              id="priority"
+              class="w-full font-body-md text-body-md bg-transparent border-none rounded-lg focus:ring-0 p-0 hover:bg-surface-container-low transition-colors cursor-pointer text-error font-medium"
+            >
+              <option value="high" class="text-error">High</option>
+              <option value="medium" class="text-secondary">Medium</option>
+              <option value="low" class="text-secondary">Low</option>
+            </select>
+          </div>
+          <!-- Due Date -->
+          <div class="space-y-xs">
+            <label
+              class="font-label-sm text-label-sm text-on-surface-variant block"
+              >DUE DATE</label
+            >
+            <div class="relative w-max group">
+              <input
+                id="due-date"
+                class="font-body-md text-body-md bg-transparent border border-outline-variant/30 rounded-lg py-1 px-3 focus:ring-0 focus:border-primary"
+                type="datetime-local"
+              />
+            </div>
+          </div>
+          <!-- Modal Footer Buttons -->
+          <div
+            class="mt-xl pt-lg border-t border-outline-variant/20 flex justify-end gap-md"
+          >
+            <button
+              id="cancel"
+              type="button"
+              class="px-lg py-sm font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              id="btn-create-task"
+              class="px-lg py-sm font-label-md text-label-md bg-primary text-on-primary rounded-lg hover:bg-primary-container transition-colors shadow-sm"
+            >
+              Create Task
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- Side Navigation Bar -->
+    <aside
+      class="fixed left-0 top-0 h-screen w-sidebar-width bg-surface-container-low border-r border-outline-variant flex flex-col py-md px-sm z-50"
+    >
+      <div class="mb-lg px-sm">
+        <h1 class="font-h3 text-h3 font-bold text-primary mb-xs">Workspace</h1>
+        <p
+          class="font-label-md text-label-md text-on-surface-variant opacity-70"
+        >
+          Personal
+        </p>
+      </div>
+      <nav
+        class="flex-grow flex flex-col gap-xs overflow-y-auto hide-scrollbar"
+      >
+        <!-- Home -->
+        <a
+          class="flex items-center gap-sm px-sm py-[6px] rounded-lg text-on-surface-variant hover:bg-on-surface/[0.08] transition-colors duration-150 ease-in-out"
+          href="./home.html"
+        >
+          <span class="material-symbols-outlined" data-icon="home">home</span>
+          <span class="font-body-md text-body-md">Home</span>
+        </a>
+
+        <!-- Profile -->
+        <a
+          class="flex items-center gap-sm px-sm py-[6px] rounded-lg text-on-surface-variant hover:bg-on-surface/[0.08] transition-colors duration-150 ease-in-out"
+          href="./profile.html"
+        >
+          <span class="material-symbols-outlined" data-icon="person"
+            >person</span
+          >
+          <span class="font-body-md text-body-md">Profile</span>
+        </a>
+        <!-- Settings -->
+        <a
+          class="flex items-center gap-sm px-sm py-[6px] rounded-lg text-on-surface-variant hover:bg-on-surface/[0.08] transition-colors duration-150 ease-in-out"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="settings"
+            >settings</span
+          >
+          <span class="font-body-md text-body-md">Settings</span>
+        </a>
+        <div class="mt-lg mb-xs px-sm">
+          <span
+            class="text-[11px] font-bold text-on-surface-variant/50 tracking-wider uppercase"
+            >Projects</span
+          >
+        </div>
+
+        <div id="project-title"></div>
+        <button
+          id="btn-new-project"
+          class="mt-md mx-sm flex items-center gap-sm py-xs text-on-surface-variant hover:text-primary transition-all"
+        >
+          <span class="font-body-md">+ New Project</span>
+        </button>
+      </nav>
+      <div
+        class="mt-auto flex flex-col gap-xs border-t border-outline-variant/30 pt-md"
+      >
+        <a
+          class="flex items-center gap-sm px-sm py-[6px] rounded-lg text-on-surface-variant hover:bg-on-surface/[0.08]"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="help">help</span>
+          <span class="font-body-md">Help</span>
+        </a>
+        <a
+          class="flex items-center gap-sm px-sm py-[6px] rounded-lg text-on-surface-variant hover:bg-on-surface/[0.08]"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="delete"
+            >delete</span
+          >
+          <span class="font-body-md">Trash</span>
+        </a>
+      </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="ml-sidebar-width flex flex-col h-screen overflow-hidden">
+      <!-- Top App Bar -->
+      <header
+        class="flex justify-between items-center w-full h-12 px-lg bg-surface transition-all duration-200"
+      >
+        <nav
+          class="flex items-center gap-sm font-label-md text-label-md text-on-surface-variant"
+        >
+          <span class="opacity-50">Workspace</span>
+          <span class="material-symbols-outlined text-[14px]"
+            >chevron_right</span
+          >
+          <span class="opacity-50">To-Do List</span>
+          <span class="material-symbols-outlined text-[14px]"
+            >chevron_right</span
+          >
+          <span id="name-path-project" class="text-primary font-bold"
+            >Study Project</span
+          >
+        </nav>
+        <div class="flex items-center gap-md">
+          <!-- Search Task -->
+          <div class="relative hidden md:block" id="search-wrapper">
+            <span
+              class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-on-surface-variant/50 pointer-events-none z-10"
+              >search</span
+            >
+            <input
+              id="search-task-input"
+              class="bg-surface-container-high border-none rounded-lg py-1 pl-8 pr-4 text-sm w-56 focus:w-72 focus:ring-1 focus:ring-primary/30 transition-all duration-300 outline-none"
+              placeholder="Search tasks..."
+              type="text"
+              autocomplete="off"
+            />
+            <!-- Search Dropdown -->
+            <div
+              id="search-dropdown"
+              class="hidden absolute top-full mt-2 right-0 w-[380px] bg-white border border-outline-variant/40 rounded-xl shadow-[0_8px_32px_rgba(0,0,0,0.12)] z-[100] overflow-hidden opacity-0 scale-y-95 origin-top transition-all duration-150"
+            ></div>
+          </div>
+          <div class="flex items-center gap-xs">
+            <button
+              class="p-1 rounded hover:bg-surface-container-high transition-colors"
+            >
+              <span class="material-symbols-outlined" data-icon="history"
+                >history</span
+              >
+            </button>
+            <button
+              class="p-1 rounded hover:bg-surface-container-high transition-colors"
+            >
+              <span class="material-symbols-outlined" data-icon="star"
+                >star</span
+              >
+            </button>
+            <button
+              class="p-1 rounded hover:bg-surface-container-high transition-colors"
+            >
+              <span class="material-symbols-outlined" data-icon="more_horiz"
+                >more_horiz</span
+              >
+            </button>
+            <button
+              id="logout-btn"
+              class="flex items-center gap-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-all duration-200 shadow-sm"
+            >
+              <span class="material-symbols-outlined"> logout </span>
+              Logout
+            </button>
+          </div>
+        </div>
+      </header>
+      <!-- Canvas -->
+      <div
+        class="flex-grow overflow-x-auto overflow-y-auto px-xl py-lg bg-white"
+      >
+        <div class="max-w-[1200px] mx-auto">
+          <!-- Project Header -->
+          <div class="flex justify-between items-end mb-xl">
+            <div>
+              <h1
+                id="name-title-project"
+                class="font-h1 text-h1 text-primary flex items-center gap-md mb-xs"
+              >
+                <span class="text-4xl">📖</span> Study Project
+              </h1>
+              <p
+                id="project-desc2"
+                class="text-on-surface-variant opacity-60 font-body-md"
+              >
+                Manage your academic progress and research goals.
+              </p>
+            </div>
+          </div>
+          <!-- Kanban Board -->
+          <div class="flex gap-lg items-start">
+            <!-- To Do Column -->
+            <div status-col="todo" class="kanban-column flex flex-col gap-sm">
+              <div class="flex items-center justify-between px-xs py-xs mb-sm">
+                <div class="flex items-center gap-sm">
+                  <span
+                    class="bg-error-container text-on-error-container text-[10px] px-2 py-[2px] rounded font-bold uppercase tracking-wider"
+                    >To Do</span
+                  >
+                  <span
+                    id="todo-count"
+                    class="text-on-surface-variant opacity-40 font-label-sm"
+                    >0</span
+                  >
+                </div>
+                <button
+                  class="text-on-surface-variant/50 hover:text-on-surface"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >more_horiz</span
+                  >
+                </button>
+              </div>
+              <div id="todo-tasks" class="flex flex-col gap-sm min-h-[100px]">
+                <!-- Tasks will be rendered here -->
+              </div>
+              <button
+                status-col="todo"
+                class="new-task-btn flex items-center gap-sm px-md py-sm text-on-surface-variant/50 hover:bg-on-surface/[0.04] hover:text-on-surface rounded-lg transition-all border border-dashed border-outline-variant/50 mt-xs"
+              >
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                <span class="text-sm">New</span>
+              </button>
+            </div>
+            <!-- In Progress Column -->
+            <div
+              status-col="progress"
+              class="kanban-column flex flex-col gap-sm"
+            >
+              <div class="flex items-center justify-between px-xs py-xs mb-sm">
+                <div class="flex items-center gap-sm">
+                  <span
+                    class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] px-2 py-[2px] rounded font-bold uppercase tracking-wider"
+                    >In Progress</span
+                  >
+                  <span
+                    id="progress-count"
+                    class="text-on-surface-variant opacity-40 font-label-sm"
+                    >0</span
+                  >
+                </div>
+                <button
+                  class="text-on-surface-variant/50 hover:text-on-surface"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >more_horiz</span
+                  >
+                </button>
+              </div>
+              <div
+                id="progress-tasks"
+                class="flex flex-col gap-sm min-h-[100px]"
+              >
+                <!-- Tasks will be rendered here -->
+              </div>
+              <button
+                status-col="progress"
+                class="new-task-btn flex items-center gap-sm px-md py-sm text-on-surface-variant/50 hover:bg-on-surface/[0.04] hover:text-on-surface rounded-lg transition-all border border-dashed border-outline-variant/50 mt-xs"
+              >
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                <span class="text-sm">New</span>
+              </button>
+            </div>
+            <!-- Done Column -->
+            <div status-col="done" class="kanban-column flex flex-col gap-sm">
+              <div class="flex items-center justify-between px-xs py-xs mb-sm">
+                <div class="flex items-center gap-sm">
+                  <span
+                    class="bg-surface-container-highest text-on-surface-variant text-[10px] px-2 py-[2px] rounded font-bold uppercase tracking-wider"
+                    >Done</span
+                  >
+                  <span
+                    id="done-count"
+                    class="text-on-surface-variant opacity-40 font-label-sm"
+                    >0</span
+                  >
+                </div>
+                <button
+                  class="text-on-surface-variant/50 hover:text-on-surface"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >more_horiz</span
+                  >
+                </button>
+              </div>
+              <div id="done-tasks" class="flex flex-col gap-sm min-h-[100px]">
+                <!-- Tasks will be rendered here -->
+              </div>
+              <button
+                status-col="done"
+                class="new-task-btn flex items-center gap-sm px-md py-sm text-on-surface-variant/50 hover:bg-on-surface/[0.04] hover:text-on-surface rounded-lg transition-all border border-dashed border-outline-variant/50 mt-xs"
+              >
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                <span class="text-sm">New</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Project Decorative Image / Mood -->
+    <div
+      class="fixed bottom-lg right-lg w-64 h-48 pointer-events-none opacity-20 hidden xl:block grayscale contrast-125"
+    >
+      <img
+        alt="Study Context"
+        class="w-full h-full object-cover rounded-xl"
+        data-alt="A top-down, minimalist desk setup featuring an open textbook, a black fountain pen, and a simple ceramic mug of coffee on a pristine white surface. The lighting is soft and natural, coming from a nearby window, creating a serene and productive morning atmosphere. The color palette is restricted to whites, soft greys, and deep charcoal, embodying a modern, corporate productivity aesthetic."
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxLrfoR42tJU0q6fIH_q3Z_qfUy2cdhqcEwqLswQAaVyb_In9EYmOh0lNPHuEIHcNJVVi9_i-Hb6qB_eW_Nmyr3oacGvnmOor74I1a7nTaMbEqBVOI2rGbu2Lfk4KGnHSRSlqzf7L1bBZOPoHSQG9PaUwRHk8c3E0qcr3u3dx4_I2kbOPuJbogGBs5-jehVMFYWf1bf_a2XaBaEf_Hfm4VkdsiMZDvgsX3wZFcR4-NUbI2B9PHTb7msG8TPOIcTHZio3BLjGLFVXo"
+      />
+    </div>
+    <script>
+      // Simple Interaction: Click on cards to toggle a "focus" style
+      document
+        .querySelectorAll(".kanban-column > div.bg-white")
+        .forEach((card) => {
+          card.addEventListener("click", () => {
+            card.classList.toggle("ring-2");
+            card.classList.toggle("ring-primary/10");
+          });
+        });
+
+      // Hover animation for "Add Task" button
+      const addTaskBtn = document.querySelector(
+        "button.bg-surface-container-highest",
+      );
+      addTaskBtn.addEventListener("mouseenter", () => {
+        addTaskBtn.style.transform = "translateY(-1px)";
+      });
+      addTaskBtn.addEventListener("mouseleave", () => {
+        addTaskBtn.style.transform = "translateY(0)";
+      });
+    </script>
+    <script type="module" src="../js/projects.js"></script>
+  </body>
+</html>
